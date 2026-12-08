@@ -1,6 +1,6 @@
 {
   "name": "vision-universal-ai-monorepo",
-  "version": "1.0.0",
+  "version": "1.0.3",
   "type": "module",
   "private": true,
   "description": "One SDK. Every AI. Enterprise-grade, production-ready Universal AI SDK for TypeScript and JavaScript.",
