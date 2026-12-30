@@ -42,8 +42,8 @@ export class OpenAIProvider implements AIProvider {
     jsonSchema: true,
     embeddings: true,
     imageGeneration: true,
-    speechToText: true,
-    textToSpeech: true
+    speechToText: false,
+    textToSpeech: false
   };
 
   protected apiKey: string;

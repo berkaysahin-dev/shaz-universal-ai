@@ -56,30 +56,36 @@ export class VisionAI extends CoreVisionAI {
     const alreadyHas = targetProvider ? providers.some((p) => p.name.toLowerCase() === targetProvider) : false;
 
     if (targetProvider && !alreadyHas) {
+      const common = {
+        apiKey: options.apiKey,
+        baseUrl: options.baseUrl,
+        defaultModel: options.defaultModel,
+        fetch: options.fetch
+      };
       switch (targetProvider) {
         case "gemini":
-          providers.push(createGemini({ apiKey: options.apiKey, baseUrl: options.baseUrl, defaultModel: options.defaultModel }));
+          providers.push(createGemini(common));
           break;
         case "openai":
-          providers.push(createOpenAI({ apiKey: options.apiKey, baseUrl: options.baseUrl, defaultModel: options.defaultModel }));
+          providers.push(createOpenAI(common));
           break;
         case "anthropic":
-          providers.push(createAnthropic({ apiKey: options.apiKey, baseUrl: options.baseUrl, defaultModel: options.defaultModel }));
+          providers.push(createAnthropic(common));
           break;
         case "groq":
-          providers.push(createGroq({ apiKey: options.apiKey, baseUrl: options.baseUrl, defaultModel: options.defaultModel }));
+          providers.push(createGroq(common));
           break;
         case "deepseek":
-          providers.push(createDeepSeek({ apiKey: options.apiKey, baseUrl: options.baseUrl, defaultModel: options.defaultModel }));
+          providers.push(createDeepSeek(common));
           break;
         case "openrouter":
-          providers.push(createOpenRouter({ apiKey: options.apiKey, baseUrl: options.baseUrl, defaultModel: options.defaultModel }));
+          providers.push(createOpenRouter(common));
           break;
         case "ollama":
-          providers.push(createOllama({ baseUrl: options.baseUrl, defaultModel: options.defaultModel }));
+          providers.push(createOllama({ baseUrl: options.baseUrl, defaultModel: options.defaultModel, fetch: options.fetch }));
           break;
         case "mistral":
-          providers.push(createMistral({ apiKey: options.apiKey, baseUrl: options.baseUrl, defaultModel: options.defaultModel }));
+          providers.push(createMistral(common));
           break;
       }
     }

@@ -96,7 +96,9 @@ export async function ensureCliLicense(options?: VerifyLicenseOptions): Promise<
 export async function runCLI(args: string[]) {
   const command = args[0] || "help";
 
-  const needsLicense = ["init", "chat", "models", "test"].includes(command);
+  const enforceLicense =
+    process.env.SHAZ_LICENSE_REQUIRED === "true" || Boolean(process.env.SHAZ_LICENSE_API_URL);
+  const needsLicense = enforceLicense && ["init", "chat", "models", "test"].includes(command);
   if (needsLicense) {
     try {
       await ensureCliLicense();
@@ -123,7 +125,7 @@ export async function runCLI(args: string[]) {
     case "version":
     case "-v":
     case "--version":
-      console.log("Vision Universal AI CLI v1.0.0");
+      console.log("Vision Universal AI CLI v1.0.3");
       break;
     case "help":
     case "--help":

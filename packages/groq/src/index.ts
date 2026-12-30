@@ -17,7 +17,7 @@ export class GroqProvider extends OpenAIProvider {
     jsonSchema: true,
     embeddings: false,
     imageGeneration: false,
-    speechToText: true,
+    speechToText: false,
     textToSpeech: false
   };
 
